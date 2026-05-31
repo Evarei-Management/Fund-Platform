@@ -1592,3 +1592,107 @@ body::before {
     min-height: auto;
   }
 }
+
+
+/* ===========================
+   v28 premium motion + capital-flow upgrade
+   =========================== */
+.mouseLight{position:absolute;z-index:-1;width:440px;height:440px;margin-left:-220px;margin-top:-220px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,217,106,.11),rgba(74,166,255,.045) 38%,transparent 70%);filter:blur(12px);opacity:.84}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 0%,rgba(255,217,106,.07) 44%,transparent 52%),radial-gradient(circle at 74% 36%,rgba(74,166,255,.09),transparent 22rem);animation:cinematicHeroWash 9s ease-in-out infinite alternate}
+@keyframes cinematicHeroWash{from{opacity:.34;transform:translateX(-3%)}to{opacity:.86;transform:translateX(3%)}}
+
+.capitalFlowNetwork{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.9}
+.capitalFlowNetwork svg{position:absolute;inset:0;width:100%;height:100%}
+.capitalRoute{fill:none;stroke:url(#routeGold);stroke-width:1.35;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(216,170,53,.22))}
+.capitalParticle{position:absolute;width:7px;height:7px;border-radius:50%;background:#ffe08a;box-shadow:0 0 12px rgba(255,217,106,.95),0 0 30px rgba(216,170,53,.42);offset-rotate:0deg}
+.particle1{offset-path:path("M90,390 C280,280 510,305 780,160")}
+.particle2{offset-path:path("M160,460 C390,420 520,520 900,330")}
+.particle3{offset-path:path("M230,180 C420,250 520,160 760,250")}
+.particle4{offset-path:path("M60,280 C280,210 540,390 950,110")}
+.flowNode{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;color:rgba(255,248,236,.78);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.flowNode i{width:8px;height:8px;border-radius:50%;background:#ffe08a;box-shadow:0 0 14px rgba(255,217,106,.85)}
+.flowNode span{opacity:.68}
+
+.metricStrip div,.solutionGrid article,.launchStep,.statement,.contactCard,.insightsGrid article{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,background .28s ease,box-shadow .28s ease}
+.metricStrip div:hover,.solutionGrid article:hover,.launchStep:hover,.insightsGrid article:hover{transform:translateY(-8px);border-color:rgba(255,217,106,.42);background:radial-gradient(circle at 70% 12%,rgba(216,170,53,.08),transparent 10rem),linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.016));box-shadow:0 22px 70px rgba(0,0,0,.22)}
+.metricStrip div{position:relative;overflow:hidden}
+.metricStrip div::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent,rgba(255,217,106,.08),transparent);transform:translateX(-120%);transition:transform .65s ease}
+.metricStrip div:hover::after{transform:translateX(120%)}
+.metricStrip strong span{font-family:inherit}
+.launchPath svg path{filter:drop-shadow(0 0 12px rgba(216,170,53,.30));stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawPath 3.2s ease forwards}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+.button{position:relative;overflow:hidden}
+.button::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:transform .55s ease}
+.button:hover::after{transform:translateX(120%)}
+
+.premiumUpgradeSection{max-width:1500px;margin:0 auto;padding:116px clamp(28px,4vw,72px);display:grid;grid-template-columns:.9fr 1.1fr;gap:68px;align-items:center}
+.premiumUpgradeCopy h2{font-family:"Cormorant Garamond",serif;font-size:clamp(46px,5vw,78px);line-height:.98;letter-spacing:-.04em;margin:18px 0}
+.premiumUpgradeCopy p{color:var(--muted);line-height:1.7;max-width:620px}
+.premiumArchitectureVisual{position:relative;min-height:660px;border:1px solid rgba(216,170,53,.24);border-radius:38px;overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(216,170,53,.16),transparent 16rem),radial-gradient(circle at 20% 80%,rgba(74,166,255,.13),transparent 20rem),linear-gradient(145deg,rgba(10,26,50,.92),rgba(2,7,17,.96));box-shadow:var(--shadow)}
+.premiumArchitectureVisual::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:72px 72px;opacity:.28;mask-image:radial-gradient(circle at 50% 50%,#000,transparent 78%)}
+.archCore{position:absolute;left:50%;top:50%;width:220px;height:220px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(216,170,53,.35);background:rgba(2,7,17,.82);display:grid;place-items:center;text-align:center;z-index:4;box-shadow:0 0 80px rgba(216,170,53,.14),inset 0 0 40px rgba(216,170,53,.06)}
+.archCore span{color:var(--gold2);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:900}
+.archCore strong{display:block;font-family:"Cormorant Garamond",serif;font-size:38px;line-height:.92}
+.archPulse{position:absolute;inset:16%;border-radius:50%;border:1px solid rgba(216,170,53,.24);border-top-color:rgba(255,255,255,.62);z-index:2}
+.archPulseTwo{inset:27%;border-color:rgba(74,166,255,.20);border-left-color:rgba(216,170,53,.55)}
+.archItem{position:absolute;width:170px;min-height:104px;padding:16px 17px;border-radius:20px;border:1px solid rgba(216,170,53,.24);background:rgba(2,7,17,.76);backdrop-filter:blur(14px);z-index:5;box-shadow:0 18px 70px rgba(0,0,0,.24)}
+.archItem b{color:var(--gold2);font-size:10px;letter-spacing:.16em}
+.archItem span{display:block;color:var(--ink);font-weight:850;margin-top:7px}
+.archItem small{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-top:5px}
+.archItem1{left:39%;top:7%}.archItem2{right:8%;top:33%}.archItem3{right:16%;bottom:8%}.archItem4{left:10%;bottom:12%}.archItem5{left:7%;top:34%}
+.bgGlobeCore::before,.bgGlobeGrid{animation:v28GlobeFloat 11s ease-in-out infinite alternate}
+@keyframes v28GlobeFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-10px,7px,0) scale(1.018)}}
+@media(max-width:1100px){.premiumUpgradeSection{grid-template-columns:1fr}}
+@media(max-width:720px){.premiumUpgradeSection{padding:78px 18px}.premiumArchitectureVisual{min-height:590px}.archCore{width:170px;height:170px}.archCore strong{font-size:30px}.archItem{width:138px;min-height:92px;padding:12px}.archItem1{left:34%;top:7%}.archItem2{right:4%;top:34%}.archItem3{right:8%;bottom:7%}.archItem4{left:5%;bottom:9%}.archItem5{left:4%;top:36%}.flowNode span{display:none}}
+
+
+/* ===========================
+   v30 metric counter readability fix
+   =========================== */
+
+.metricStrip strong {
+  display: block !important;
+  color: var(--gold2) !important;
+  font-family: "Cormorant Garamond", serif !important;
+  font-size: clamp(38px, 3.1vw, 54px) !important;
+  line-height: 0.92 !important;
+  letter-spacing: -0.035em !important;
+  white-space: nowrap !important;
+  margin-bottom: 8px !important;
+}
+
+.metricStrip strong span {
+  display: inline !important;
+  font: inherit !important;
+  color: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+.metricStrip div:first-child strong {
+  font-size: clamp(42px, 3.4vw, 58px) !important;
+}
+
+.metricStrip div:nth-child(2) strong {
+  font-size: clamp(36px, 3vw, 50px) !important;
+}
+
+.metricStrip span:not(.logoText b) {
+  position: relative;
+  z-index: 2;
+}
+
+.metricStrip small {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 720px) {
+  .metricStrip strong {
+    font-size: 44px !important;
+  }
+
+  .metricStrip div:nth-child(2) strong {
+    font-size: 40px !important;
+  }
+}

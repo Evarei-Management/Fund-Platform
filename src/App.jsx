@@ -123,6 +123,55 @@ function StructureSection() {
 }
 
 
+
+
+
+function CapitalFlowNetwork() {
+  const routes = [
+    "M90 390 C 280 280, 510 305, 780 160",
+    "M160 460 C 390 420, 520 520, 900 330",
+    "M230 180 C 420 250, 520 160, 760 250",
+    "M60 280 C 280 210, 540 390, 950 110"
+  ];
+  const nodes = [["Dubai",80,68],["London",42,36],["Singapore",68,48],["New York",26,58],["Cayman",54,72]];
+  return (
+    <div className="capitalFlowNetwork" aria-hidden="true">
+      <svg viewBox="0 0 1000 560" preserveAspectRatio="none">
+        <defs><linearGradient id="routeGold" x1="0" x2="1"><stop offset="0%" stopColor="rgba(255,217,106,.08)" /><stop offset="55%" stopColor="rgba(216,170,53,.55)" /><stop offset="100%" stopColor="rgba(74,166,255,.34)" /></linearGradient></defs>
+        {routes.map((d, i) => <motion.path key={d} d={d} className="capitalRoute" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 2.4, delay: 0.4 + i * 0.18, ease: "easeInOut" }} />)}
+      </svg>
+      {routes.map((_, i) => <motion.span key={i} className={`capitalParticle particle${i + 1}`} animate={{ offsetDistance: ["0%", "100%"] }} transition={{ duration: 5.5 + i * 0.8, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" }} />)}
+      {nodes.map(([label, x, y], i) => <motion.div key={label} className="flowNode" style={{ left: `${x}%`, top: `${y}%` }} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.8 + i * 0.12, duration: 0.45 }}><i /><span>{label}</span></motion.div>)}
+    </div>
+  );
+}
+
+function PremiumArchitectureVisual() {
+  const items = [["01","Sponsor","Mandate + thesis"],["02","Fund","Structure + terms"],["03","Platform","Admin · KYC · reporting"],["04","Portfolio","Deployment + control"],["05","Investors","Reporting + confidence"]];
+  return (
+    <div className="premiumArchitectureVisual">
+      <div className="archCore"><span>Fund</span><strong>Architecture</strong></div>
+      <motion.div className="archPulse" animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }} />
+      <motion.div className="archPulse archPulseTwo" animate={{ rotate: -360 }} transition={{ duration: 26, repeat: Infinity, ease: "linear" }} />
+      <div className="archItems">{items.map(([num,title,detail], index) => <motion.div key={title} className={`archItem archItem${index + 1}`} initial={{ opacity: 0, scale: 0.82 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.48, delay: index * 0.09 }}><b>{num}</b><span>{title}</span><small>{detail}</small></motion.div>)}</div>
+    </div>
+  );
+}
+
+function PremiumUpgradeSection() {
+  return (
+    <section className="premiumUpgradeSection" id="architecture">
+      <motion.div className="premiumUpgradeCopy" initial={{ opacity: 0, x: -34 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+        <span className="kicker">Live fund architecture</span>
+        <h2>Commercial thinking connected to institutional infrastructure.</h2>
+        <p>Evarei’s value is not only coordinating technical providers. It is applying commercial fund-building expertise to the operating architecture that helps emerging managers launch, operate and grow.</p>
+      </motion.div>
+      <PremiumArchitectureVisual />
+    </section>
+  );
+}
+
+
 function Hero() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -141,6 +190,7 @@ function Hero() {
       <div className="heroBackground" />
       <div className="heroOverlay" />
       <div className="heroGlobeBackground" aria-hidden="true">
+        <CapitalFlowNetwork />
         <div className="bgGlobeCore">
           <div className="bgGlobeGrid" />
           <div className="bgGlobeHorizon" />
@@ -403,6 +453,7 @@ export default function App() {
       <LaunchArchitecture />
       <PremiumStorytelling />
       <StructureSection />
+      <PremiumUpgradeSection />
       <TrustedBy />
       <Insights />
       <Contact />
